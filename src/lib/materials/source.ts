@@ -40,6 +40,7 @@ interface Snapshot {
 const LABEL_ORDER = [
   'Currency',
   'Essences',
+  'Verisium & Alloys',
   'Runes & Soul Cores',
   'Fragments',
   'Ritual',
@@ -89,6 +90,7 @@ export function getEssences(): Material[] {
 export type MaterialTab = 'essentials' | 'league' | 'gems';
 
 const LEAGUE_LABELS = new Set([
+  'Verisium & Alloys',
   'Breach',
   'Ritual',
   'Abyss',

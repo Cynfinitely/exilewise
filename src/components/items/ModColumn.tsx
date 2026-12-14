@@ -1,11 +1,6 @@
 import Link from 'next/link';
 import type { EligibleMod } from '@/lib/data/types';
-import {
-  groupByModGroup,
-  modLabel,
-  statRange,
-  weightPct,
-} from '@/lib/data/format';
+import { groupByModGroup, modLabel, statRange } from '@/lib/data/format';
 import { notableTags, tagStyle } from '@/lib/data/tags';
 import { AffixMark, Badge } from '@/components/ui/Badge';
 
@@ -17,7 +12,6 @@ export function ModColumn({
   title,
   accent,
   mods,
-  totalWeight,
   guaranteedGroups,
   baseId,
   itemLevel,
@@ -27,7 +21,6 @@ export function ModColumn({
   title: string;
   accent: 'prefix' | 'suffix';
   mods: EligibleMod[];
-  totalWeight: number;
   guaranteedGroups?: Set<string>;
   /** When provided, each group links into the planner preselected. */
   baseId?: string;
@@ -99,15 +92,8 @@ export function ModColumn({
                     ) : null}
                   </span>
                   <span className="flex shrink-0 items-center gap-1.5">
-                    <span
-                      className="num rounded-sm bg-forge-panel2 px-1.5 py-0.5 text-xs text-forge-goldbright"
-                      title={`Combined spawn weight ${g.weight} of ${totalWeight}`}
-                    >
-                      {weightPct(g.weight, totalWeight)}
-                      <span className="sr-only">
-                        {' '}
-                        chance (spawn weight {g.weight} of {totalWeight})
-                      </span>
+                    <span className="num rounded-sm bg-forge-panel2 px-1.5 py-0.5 text-xs text-forge-goldbright">
+                      {g.mods.length} tier{g.mods.length === 1 ? '' : 's'}
                     </span>
                     {baseId ? (
                       <Link

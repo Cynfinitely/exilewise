@@ -1,3 +1,4 @@
+import { classLabel } from '@/lib/data/itemClasses';
 import type { BaseDetail, BaseSummary } from '@/lib/data/types';
 import { BasePickerList } from './BasePickerList';
 import { SelectedBaseCard } from './SelectedBaseCard';
@@ -55,8 +56,8 @@ export function BasePickerPanel({
           {query?.trim() ? (
             <>
               Nothing matches &ldquo;{query.trim()}&rdquo;
-              {itemClass ? ` in ${itemClass}` : ''}. Try a shorter name or a
-              different item class.
+              {itemClass ? ` in ${classLabel(itemClass)}` : ''}. Try a shorter
+              name or a different item class.
             </>
           ) : (
             'Try a different item class or search for a base name.'

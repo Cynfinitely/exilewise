@@ -1,6 +1,7 @@
 import "server-only";
 import { and, asc, eq, inArray, like } from "drizzle-orm";
 import { getDb } from "@/db";
+import { SHIELD_CLASSES } from "./itemClasses";
 import { bases, itemClasses, modSpawnWeights, mods } from "@/db/schema";
 import type {
   BaseDetail,
@@ -78,7 +79,9 @@ export async function listCraftableCategories(): Promise<
 
   const map = new Map<string, Set<string>>();
   for (const r of rows) {
-    const cat = r.category ?? "Other";
+    const cat = SHIELD_CLASSES.has(r.itemClass)
+      ? "Shield"
+      : (r.category ?? "Other");
     if (!map.has(cat)) map.set(cat, new Set());
     map.get(cat)!.add(r.itemClass);
   }

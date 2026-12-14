@@ -43,9 +43,9 @@ export function SiteFooter() {
           {isGameEnabled('poe2') ? (
             <p>
               PoE 2 data from{' '}
-              <Ext href="https://github.com/repoe-fork/repoe">repoe-fork</Ext>{' '}
-              and prices from <Ext href="https://poe2scout.com/">poe2scout</Ext>
-              . Crafting odds are approximate.
+              <Ext href="https://github.com/repoe-fork/repoe">repoe-fork</Ext>,
+              essences from <Ext href="https://poe2db.tw/">PoE2DB</Ext> and
+              prices from <Ext href="https://poe2scout.com/">poe2scout</Ext>.
             </p>
           ) : null}
           <p>

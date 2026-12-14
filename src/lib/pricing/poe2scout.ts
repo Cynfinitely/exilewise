@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { getDb } from '@/db';
 import { ensureAppTables } from '@/db/ensure';
 import { priceCache } from '@/db/schema';
+import { MATERIAL_CATEGORIES } from '@/lib/materials/categories';
 
 /**
  * Price data client for Path of Exile 2.
@@ -20,27 +21,6 @@ import { priceCache } from '@/db/schema';
 const BASE_URL = 'https://api.poe2scout.com/poe2';
 const USER_AGENT = 'exilewise/0.1 (+https://exilewise.com)';
 const CACHE_TTL_MS = 60 * 60 * 1000; // poe2scout updates ~hourly
-// All material categories poe2scout tracks, so essences/omens/fragments/etc.
-// are all priced (used by the Materials page and the crafting solver).
-const CATEGORIES = [
-  'currency',
-  'fragments',
-  'runes',
-  'essences',
-  'ultimatum',
-  'expedition',
-  'ritual',
-  'vaultkeys',
-  'breach',
-  'abyss',
-  'uncutgems',
-  'lineagesupportgems',
-  'delirium',
-  'incursion',
-  'idol',
-  'vaal',
-] as const;
-
 export interface PoeLeague {
   value: string;
   shortName: string;
@@ -260,9 +240,9 @@ async function fetchFreshPrices(league: string): Promise<PriceData> {
   const divinePrice = leagues.find(l => l.value === league)?.divinePrice ?? 0;
 
   const perCategory = await Promise.all(
-    CATEGORIES.map(c =>
-      fetchCategory(league, c).catch(err => {
-        console.warn(`poe2scout: skipping category ${c}: ${err}`);
+    MATERIAL_CATEGORIES.map(({ apiId }) =>
+      fetchCategory(league, apiId).catch(err => {
+        console.warn(`poe2scout: skipping category ${apiId}: ${err}`);
         return [] as PricedItem[];
       })
     )

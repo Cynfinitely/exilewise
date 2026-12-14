@@ -1,3 +1,4 @@
+import { classLabel } from '@/lib/data/itemClasses';
 import Link from 'next/link';
 import type { BaseSummary } from '@/lib/data/types';
 
@@ -32,7 +33,9 @@ export function BasePickerList({
             ? `Showing the first ${resultLimit} — refine your search`
             : `${results.length} base${results.length === 1 ? '' : 's'}`}
         </span>
-        {itemClass ? <span className="tag-chip">{itemClass}</span> : null}
+        {itemClass ? (
+          <span className="tag-chip">{classLabel(itemClass)}</span>
+        ) : null}
         {query?.trim() ? (
           <span className="tag-chip">&ldquo;{query.trim()}&rdquo;</span>
         ) : null}
@@ -56,7 +59,7 @@ export function BasePickerList({
               >
                 <span className="min-w-0 truncate">{b.name}</span>
                 <span className="shrink-0 text-2xs font-normal text-forge-muted">
-                  {b.itemClass}
+                  {classLabel(b.itemClass)}
                 </span>
               </Link>
             </li>

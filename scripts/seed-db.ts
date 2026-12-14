@@ -6,6 +6,7 @@
 import { createClient, type InStatement } from '@libsql/client';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isCraftableBase } from '../src/lib/data/itemClasses';
 import {
   baseItemsFile,
   itemClassesFile,
@@ -19,44 +20,6 @@ const DB_PATH = path.join(process.cwd(), 'data', 'poe2.db');
 // Mod domains relevant to item crafting. Other domains (monster, area, etc.)
 // are skipped to keep the database focused.
 const MOD_DOMAINS = new Set(['item', 'crafted', 'desecrated']);
-
-// Core equippable gear item classes (by item_classes.category_id). Anything
-// outside this set (currency, gems, maps, soul cores, etc.) is marked
-// non-craftable so it stays out of the base browser and planner.
-const CRAFTABLE_CATEGORIES = new Set([
-  // Martial / caster weapons
-  'One Hand Mace',
-  'Two Hand Mace',
-  'One Hand Sword',
-  'Two Hand Sword',
-  'One Hand Axe',
-  'Two Hand Axe',
-  'Dagger',
-  'Claw',
-  'Bow',
-  'Crossbow',
-  'Wand',
-  'Sceptre',
-  'Staff',
-  'Warstaff',
-  'Spear',
-  'Flail',
-  // Armour
-  'Body Armour',
-  'Helmet',
-  'Gloves',
-  'Boots',
-  // Off-hand
-  'Shield',
-  'Buckler',
-  'Focus',
-  // Jewellery
-  'Ring',
-  'Amulet',
-  'Belt',
-  // Ranged off-hand
-  'Quiver',
-]);
 
 const DDL = `
 DROP TABLE IF EXISTS mod_spawn_weights;
@@ -210,13 +173,7 @@ async function main() {
   let craftableCount = 0;
   for (const [id, b] of Object.entries(rawBases)) {
     const tags = b.tags ?? [];
-    const categoryId = rawClasses[b.item_class]?.category_id ?? null;
-    const craftable =
-      categoryId !== null &&
-      CRAFTABLE_CATEGORIES.has(categoryId) &&
-      (b.release_state ?? 'released') === 'released'
-        ? 1
-        : 0;
+    const craftable = isCraftableBase(b) ? 1 : 0;
     if (craftable) craftableCount++;
     baseStmts.push({
       sql: `INSERT INTO bases
