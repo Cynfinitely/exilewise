@@ -54,7 +54,7 @@ function DesktopLink({ item, active }: { item: NavItem; active: boolean }) {
     <Link
       href={item.href}
       aria-current={active ? 'page' : undefined}
-      className={`group relative inline-flex h-10 items-center gap-2 px-3 text-sm tracking-wide transition-colors ${
+      className={`group relative inline-flex h-10 items-center gap-2 whitespace-nowrap px-3 text-sm tracking-wide transition-colors ${
         active
           ? 'text-forge-goldbright'
           : 'text-forge-muted hover:text-forge-goldbright'
@@ -116,7 +116,7 @@ export function SiteNav({ rememberedGame, leagues }: SiteNavProps) {
         game={game}
         options={options}
         selected={selected}
-        className={wide ? 'w-full' : 'w-40 xl:w-44'}
+        className={wide ? 'w-full' : 'w-40 xl:w-56'}
       />
     </>
   );

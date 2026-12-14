@@ -57,7 +57,7 @@ const LABEL_ORDER = [
   'Idols',
 ];
 
-let cache: Material[] | null = null;
+let cache: { materials: Material[]; fetchedAt: Date } | null = null;
 
 function parseTier(name: string): MaterialTier | null {
   if (/\bperfect\b/i.test(name)) return 'Perfect';
@@ -68,7 +68,7 @@ function parseTier(name: string): MaterialTier | null {
   return null;
 }
 
-export function getMaterials(): Material[] {
+function load() {
   if (cache) return cache;
   const file = path.join(process.cwd(), 'data', 'snapshot', 'materials.json');
   if (!fs.existsSync(file)) {
@@ -77,8 +77,20 @@ export function getMaterials(): Material[] {
     );
   }
   const snap = JSON.parse(fs.readFileSync(file, 'utf8')) as Snapshot;
-  cache = snap.materials.map(m => ({ ...m, tier: parseTier(m.name) }));
+  cache = {
+    materials: snap.materials.map(m => ({ ...m, tier: parseTier(m.name) })),
+    fetchedAt: new Date(snap.fetchedAt),
+  };
   return cache;
+}
+
+export function getMaterials(): Material[] {
+  return load().materials;
+}
+
+/** When the catalog was last refreshed. */
+export function getMaterialsDate(): Date {
+  return load().fetchedAt;
 }
 
 export function getEssences(): Material[] {

@@ -1,9 +1,11 @@
 # Exilewise
 
-**Exilewise** ([exilewise.com](https://exilewise.com)) is a free helper site for **Path of Exile 1 and 2**. Its first tool set covers Path of Exile 2 crafting: given a base, an item level and the modifiers you want, it tells you the cheapest way to craft it. PoE 1 tools are planned.
+**Exilewise** ([exilewise.com](https://exilewise.com)) is a free helper site for **Path of Exile 1 and 2**. For PoE 2 (data for 1.0) it has item and modifier data, crafting materials with live prices, a reforging reference and a build planner. For PoE 1 it has the Covens viscera tools, farming guides and the same build planner.
+
+The Crafting Planner below is **switched off** (`CRAFT_PLANNER_ENABLED` in `src/lib/games/config.ts`): the game files hold no roll chances, so its costs can't be trusted, and its rules need updating for 1.0.
 
 - **Crafting Planner** — pick a base and the mods you want (each with a minimum tier, optionally "nice to have"); the **crafting brain** simulates every technique it knows, tunes each technique's options, and ranks them by expected cost per finished item, with the 50% / 90% cost spread, success rate per attempt and a shopping list. Also: **recommend a base** for a goal, **mass craft** a batch, **paste an item** (Ctrl+C) or a PoB build code, and **finish** a pasted item.
-- **Items & Mods** — every prefix/suffix that can roll on a base, grouped by mod group with tiers, spawn-weight odds, tag chips and an "essence" badge.
+- **Items & Mods** — every prefix/suffix that can roll on a base, grouped by mod group with tiers, tag chips and an "essence" badge.
 - **Materials** — every crafting currency/material with its effect text and live price.
 - **Saved** — saved plans (re-priced at today's prices) and favorite bases.
 
@@ -30,7 +32,8 @@ npm run dev               # http://localhost:3000
 | `npm run data:refresh`            | Re-download the repoe-fork base/mod JSON snapshot into `data/snapshot/`. |
 | `npm run data:materials`          | Re-download the poe2scout material catalog.                              |
 | `npm run data:seed`               | Rebuild `data/poe2.db` from the snapshot.                                |
-| `npm run data:setup`              | Refresh + materials + seed (run after each PoE2 patch).                  |
+| `npm run data:reforging`          | Rebuild the reforging snapshot from the downloaded game data.            |
+| `npm run data:setup`              | Refresh + materials + reforging + seed (run after each PoE2 patch).      |
 | `npm run data:viscera`            | Re-download PoE 1 Covens viscera + icons from poewiki (rate limited).    |
 | `npm run data:viscera-trade`      | Map each viscera to its trade-site type/stat ids (run after the above).  |
 | `npm run dev` / `build` / `start` | Next.js dev server / production build / serve.                           |

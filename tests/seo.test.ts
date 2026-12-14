@@ -20,13 +20,11 @@ import type { Video } from '../src/lib/youtube/channel';
  */
 
 const APP = path.join(process.cwd(), 'src', 'app');
-/** Route folders of games hidden by ENABLED_GAMES: redirected, never indexed. */
-const HIDDEN = [path.join(APP, 'poe2')];
 
 function pageFiles(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
     const full = path.join(dir, e.name);
-    if (e.isDirectory()) return HIDDEN.includes(full) ? [] : pageFiles(full);
+    if (e.isDirectory()) return pageFiles(full);
     return e.name === 'page.tsx' ? [full] : [];
   });
 }

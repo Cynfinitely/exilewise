@@ -27,7 +27,7 @@ export const SEO_PAGES = [
     path: '/',
     title: 'Path of Exile Tools & Guides for PoE 1 and 2 · Exilewise',
     description:
-      'Free Path of Exile 1 and 2 tools: Covens viscera list, Wickerman planner and farming guides with profit calculators. PoE 2 crafting tools coming soon.',
+      'Free Path of Exile 1 and 2 tools: PoE 2 items, mods and live material prices, build planners for both games, Covens viscera and farming guides.',
     changeFrequency: 'weekly',
     priority: 1,
     ogImageAlt: 'Exilewise: Path of Exile 1 and 2 tools, planners and guides',
@@ -60,6 +60,44 @@ export const SEO_PAGES = [
     priority: 0.8,
     ogImageAlt:
       'Temple of Atzoatl farm guide: eight Threads, three maps, one Cradle of Creation Temple',
+  },
+  {
+    path: '/poe2/items',
+    title: 'PoE 2 Items & Mods: Every Prefix and Suffix (1.0)',
+    description:
+      'Every Path of Exile 2 base item and the prefixes and suffixes it can roll, updated for 1.0: all tiers, values, item levels and which mods essences guarantee.',
+    changeFrequency: 'weekly',
+    priority: 0.9,
+    ogImageAlt: 'Path of Exile 2 items with every prefix and suffix they roll',
+  },
+  {
+    path: '/poe2/materials',
+    title: 'PoE 2 Crafting Materials: Effects & Live Prices',
+    description:
+      'Path of Exile 2 currency, essences, runes, omens, alloys and catalysts with their 1.0 effects and live prices for Conquerors of Wraeclast and Standard.',
+    changeFrequency: 'daily',
+    priority: 0.9,
+    ogImageAlt:
+      'Path of Exile 2 crafting materials with effects and live prices',
+  },
+  {
+    path: '/poe2/reforging',
+    title: 'PoE 2 Reforging: Forgemarks & Bloodvial Mods',
+    description:
+      'How reforging works in PoE 2 Conquerors of Wraeclast: every Forgemark material, the items it works on and the full list of modifiers Bloodvials can add.',
+    changeFrequency: 'weekly',
+    priority: 0.8,
+    ogImageAlt: 'PoE 2 reforging guide: Forgemark materials and Bloodvial mods',
+  },
+  {
+    path: '/poe2/build-planner',
+    title: 'PoE 2 Build Planner: Compare PoB & Get an AI Plan',
+    description:
+      'Compare your Path of Exile 2 character with a goal build from Path of Building: stat, gear, gem and tree gap, live unique prices and an AI upgrade prompt.',
+    changeFrequency: 'monthly',
+    priority: 0.8,
+    ogImageAlt:
+      'PoE 2 Build Planner: compare two Path of Building exports and get an AI upgrade plan',
   },
   {
     path: '/videos',

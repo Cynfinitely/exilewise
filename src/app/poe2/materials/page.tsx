@@ -18,12 +18,14 @@ import {
 import { getPriceByApiId } from '@/lib/pricing/poe2scout';
 import { getSelectedLeague } from '@/lib/games/selection';
 import { Suspense } from 'react';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, webAppJsonLd } from '@/lib/seo/jsonld';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { seoPage } from '@/lib/seo/pages';
 import { Alert } from '@/components/ui/Alert';
 import { PageHeader } from '@/components/ui/PageHeader';
 
-export const metadata = {
-  title: 'Crafting Materials',
-};
+export const metadata = pageMetadata('/poe2/materials');
 
 function toView(m: Material, prices: Map<string, number>): MaterialView {
   return {
@@ -91,8 +93,21 @@ export default async function MaterialsPage() {
 
   return (
     <div className="space-y-6">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: 'Path of Exile 2', path: '/poe2' },
+            { name: 'Crafting Materials', path: '/poe2/materials' },
+          ]),
+          webAppJsonLd({
+            name: 'PoE 2 Crafting Materials',
+            path: '/poe2/materials',
+            description: seoPage('/poe2/materials').description,
+          }),
+        ]}
+      />
       <PageHeader
-        title="Crafting Materials"
+        title="PoE 2 crafting materials"
         description={
           <>
             Every Path of Exile 2 crafting currency and material, with its exact

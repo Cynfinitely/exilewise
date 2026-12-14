@@ -63,6 +63,13 @@ export const GAME_TOOLS: GameTools[] = [
         desc: 'Essences, omens, runes, catalysts and more: what each one does and its live price.',
       },
       {
+        href: '/poe2/reforging',
+        title: 'Reforging & Bloodvials',
+        icon: 'guides',
+        accent: 'peach',
+        desc: 'Conquerors of Wraeclast reforging: every Forgemark material, the items it works on and all the modifiers Bloodvials can add.',
+      },
+      {
         href: '/poe2/plans',
         title: CRAFT_PLANNER_ENABLED ? 'Saved Plans' : 'Saved Bases',
         icon: 'plans',

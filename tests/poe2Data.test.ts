@@ -7,6 +7,8 @@ import { FALLBACK_LEAGUES } from '../src/lib/games/leagues';
 import { classLabel, isCraftableBase } from '../src/lib/data/itemClasses';
 import { getEssences, getMaterials } from '../src/lib/materials/source';
 import { normalizeStat } from '../src/lib/data/format';
+import type { ReforgingSnapshot } from '../src/lib/poe2/reforging/types';
+import { BLOODVIALS, FORGEMARK_ROWS } from '../src/lib/poe2/reforging/content';
 import { parseEssencePage } from '../scripts/lib/poe2db-essences';
 
 /** Guards for the PoE 2 1.0 data: what changed in the game export and how we read it. */
@@ -127,6 +129,36 @@ test('the poe2db essence page parser reads names and lines', () => {
     [...parseEssencePage(html)],
     [['Essence of Ice', ['Upgrades a Magic item', 'Ring: +(1-2)% to Cold']]]
   );
+});
+
+test('the reforging snapshot matches what the page says about it', () => {
+  const snap = read<ReforgingSnapshot>('poe2-reforging.json');
+  const { gameVersion } = read<{ gameVersion: string }>('_meta.json');
+  assert.equal(snap.gameVersion, gameVersion, 'run npm run data:reforging');
+  const ids = new Set(snap.materials.map(m => m.id));
+  for (const r of FORGEMARK_ROWS)
+    for (const tier of ['Low', '', 'High', 'ModTier'])
+      assert.ok(ids.has(r.id + tier), r.id + tier);
+  assert.equal(snap.materials.length, 18);
+
+  const items = (b: string) =>
+    new Set(
+      snap.bloodvialMods
+        .filter(m => m.bloodlines.some(x => x === b))
+        .flatMap(m => m.items)
+    );
+  for (const v of BLOODVIALS) {
+    assert.ok(ids.has(v.id), v.id);
+    assert.ok(items(v.bloodline).size > 0, v.bloodline);
+  }
+  assert.ok(!items('karui').has('Quiver'));
+  assert.ok(!items('ezomyte').has('Belt'));
+  assert.deepEqual([...items('maraketh')].sort(), ['Amulet', 'Ring']);
+  assert.deepEqual([...items('vampire')].sort(), ['Amulet', 'Belt']);
+  for (const m of snap.bloodvialMods) {
+    assert.ok(m.bloodlines.length > 0, m.text);
+    assert.equal(m.level, 65);
+  }
 });
 
 test('the offline league list names the 1.0 league', () => {

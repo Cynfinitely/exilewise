@@ -6,6 +6,8 @@ import { videoJsonLd, websiteJsonLd } from '@/lib/seo/jsonld';
 import { getLatestVideos } from '@/lib/youtube/feed';
 import { ChannelSection } from '@/components/videos/ChannelSection';
 import { SubscribeButton } from '@/components/videos/SubscribeButton';
+import { GAME_TOOLS, GameToolGrid } from '@/components/home/tools';
+import { isGameEnabled } from '@/lib/games/config';
 import { GameChooser } from '@/components/home/GameChooser';
 import { WickermanFigure } from '@/components/viscera/WickermanFigure';
 import { getVisceraSnapshot } from '@/lib/poe1/viscera/data';
@@ -36,6 +38,10 @@ const STEPS = [
 ];
 
 export const metadata = pageMetadata('/');
+
+const poe2 = isGameEnabled('poe2')
+  ? GAME_TOOLS.find(g => g.id === 'poe2')
+  : undefined;
 
 export default async function HomePage() {
   const { viscera } = getVisceraSnapshot();
@@ -110,6 +116,22 @@ export default async function HomePage() {
           intro="League starts, farming tests with real profit numbers and build guides, straight from the maps. Subscribe to catch new videos first."
         />
       </div>
+
+      {poe2 ? (
+        <section aria-labelledby="poe2-heading" className="space-y-8">
+          <div className="text-center">
+            <p className="eyebrow">New · PoE 2 1.0</p>
+            <h2 id="poe2-heading" className="display mt-3 text-3xl sm:text-4xl">
+              Path of Exile 2 tools are here
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl leading-relaxed text-forge-muted">
+              Updated for the full release and the Conquerors of Wraeclast
+              league.
+            </p>
+          </div>
+          <GameToolGrid game={poe2} />
+        </section>
+      ) : null}
 
       <section
         aria-labelledby="featured-heading"
