@@ -24,6 +24,13 @@ export function isGameEnabled(game: GameId): boolean {
   return ENABLED_GAMES.includes(game);
 }
 
+/**
+ * The PoE 2 Crafting Planner (/poe2/craft) and its API. Off because the 1.0
+ * game files hold no roll chances and the engine still uses pre-1.0 rules
+ * for Fluxes and fracturing, so its costs would be wrong.
+ */
+export const CRAFT_PLANNER_ENABLED: boolean = false;
+
 /** Game the site falls back to (home redirects, unknown cookies). */
 export const DEFAULT_GAME: GameId = ENABLED_GAMES[0];
 
@@ -127,7 +134,7 @@ export const GAMES: Record<GameId, GameMeta> = {
     name: 'Path of Exile 2',
     short: 'PoE 2',
     tagline:
-      'Crafting planner, every mod on every base and live material prices.',
+      'Every mod on every base, live material prices and a build planner.',
     logo: { src: '/games/poe2-logo.png', width: 766, height: 680 },
     home: '/poe2',
     nav: [
@@ -157,18 +164,29 @@ export const GAMES: Record<GameId, GameMeta> = {
             description: 'Compare your build with a goal, get an AI plan',
             icon: 'build',
           },
-          {
-            href: '/poe2/craft',
-            label: 'Planner',
-            description: 'Find the cheapest way to craft an item',
-            icon: 'craft',
-          },
-          {
-            href: '/poe2/plans',
-            label: 'Saved Plans',
-            description: 'Reopen plans with today’s prices',
-            icon: 'plans',
-          },
+          ...(CRAFT_PLANNER_ENABLED
+            ? [
+                {
+                  href: '/poe2/craft',
+                  label: 'Planner',
+                  description: 'Find the cheapest way to craft an item',
+                  icon: 'craft' as const,
+                },
+              ]
+            : []),
+          CRAFT_PLANNER_ENABLED
+            ? {
+                href: '/poe2/plans',
+                label: 'Saved Plans',
+                description: 'Reopen plans with today’s prices',
+                icon: 'plans',
+              }
+            : {
+                href: '/poe2/plans',
+                label: 'Saved Bases',
+                description: 'Bases you starred in this browser',
+                icon: 'plans',
+              },
         ],
       },
     ],

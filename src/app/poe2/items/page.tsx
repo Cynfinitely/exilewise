@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { CRAFT_PLANNER_ENABLED } from '@/lib/games/config';
 import { PlanCraftLink } from '@/components/items/PlanCraftLink';
 import {
   getModPool,
@@ -199,7 +200,9 @@ export default async function ItemsPage(props: {
                     baseName={pool.base.name}
                     itemClass={pool.base.itemClass}
                   />
-                  <PlanCraftLink href={planHref} />
+                  {CRAFT_PLANNER_ENABLED ? (
+                    <PlanCraftLink href={planHref} />
+                  ) : null}
                 </div>
               </BaseHeader>
               <p className="text-xs text-forge-muted">

@@ -1,10 +1,11 @@
 import 'server-only';
 import { z } from 'zod';
+import type { GameId } from '@/lib/games/config';
 import type { BuildSummary, PricedEntry, PriceReport } from './types';
 
 /**
- * Live prices for the target build's uniques and notable gems, from
- * poe.ninja's PoE 1 economy API. Memoized per league for 15 minutes; when
+ * Live prices for the target build's uniques (and notable PoE 1 gems) from
+ * poe.ninja's economy API. Memoized per league for 15 minutes; when
  * poe.ninja is unreachable the planner still works, just without prices.
  */
 
@@ -13,6 +14,15 @@ const TTL_MS = 15 * 60 * 1000;
 const TIMEOUT_MS = 8_000;
 /** Gems cheaper than this are noise in a plan (any 20/20 gem). */
 const MIN_GEM_CHAOS = 10;
+
+const POE2_TYPES = [
+  'UniqueWeapons',
+  'UniqueArmours',
+  'UniqueAccessories',
+  'UniqueFlasks',
+  'UniqueCharms',
+  'UniqueJewels',
+] as const;
 
 const TYPES = [
   'UniqueWeapon',
@@ -38,6 +48,21 @@ type Line = z.infer<typeof lineSchema>;
 
 const overviewSchema = z.object({ lines: z.array(z.unknown()).max(20_000) });
 
+/** PoE 2 lines are priced in divines, with the exchange rates alongside. */
+const poe2OverviewSchema = z.object({
+  core: z.object({
+    primary: z.literal('divine'),
+    rates: z.object({ chaos: z.number().positive() }),
+  }),
+  lines: z.array(z.unknown()).max(20_000),
+});
+const poe2LineSchema = z.object({
+  name: z.string().max(120),
+  primaryValue: z.number(),
+  corrupted: z.boolean().nullish(),
+  listingCount: z.number().nullish(),
+});
+
 interface LeaguePrices {
   uniques: Map<string, Line[]>;
   gems: Map<string, Line[]>;
@@ -48,15 +73,25 @@ interface LeaguePrices {
 const cache = new Map<string, LeaguePrices>();
 const inflight = new Map<string, Promise<LeaguePrices>>();
 
-async function fetchType(league: string, type: string): Promise<Line[]> {
-  const url = `https://poe.ninja/poe1/api/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=${type}`;
+async function fetchOverview(
+  game: GameId,
+  league: string,
+  type: string
+): Promise<unknown> {
+  const url = `https://poe.ninja/${game}/api/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=${type}`;
   const res = await fetch(url, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
     signal: AbortSignal.timeout(TIMEOUT_MS),
     cache: 'no-store',
   });
   if (!res.ok) throw new Error(`poe.ninja ${type}: ${res.status}`);
-  const { lines } = overviewSchema.parse(await res.json());
+  return res.json();
+}
+
+async function fetchType(league: string, type: string): Promise<Line[]> {
+  const { lines } = overviewSchema.parse(
+    await fetchOverview('poe1', league, type)
+  );
   return lines.flatMap(l => {
     const p = lineSchema.safeParse(l);
     return p.success ? [p.data] : [];
@@ -79,7 +114,45 @@ function median(values: number[]): number | null {
   return s[Math.floor(s.length / 2)];
 }
 
-async function load(league: string): Promise<LeaguePrices> {
+/** A PoE 2 overview as PoE 1 style lines, plus its chaos-per-divine rate. */
+export function readPoe2Overview(raw: unknown): {
+  lines: Line[];
+  divineInChaos: number;
+} {
+  const { core, lines } = poe2OverviewSchema.parse(raw);
+  const rate = core.rates.chaos;
+  return {
+    divineInChaos: rate,
+    lines: lines.flatMap(l => {
+      const p = poe2LineSchema.safeParse(l);
+      if (!p.success) return [];
+      const { primaryValue, ...rest } = p.data;
+      return [
+        {
+          ...rest,
+          divineValue: primaryValue,
+          chaosValue: primaryValue * rate,
+        },
+      ];
+    }),
+  };
+}
+
+async function loadPoe2(league: string): Promise<LeaguePrices> {
+  const pages = await Promise.all(
+    POE2_TYPES.map(async t =>
+      readPoe2Overview(await fetchOverview('poe2', league, t))
+    )
+  );
+  return {
+    uniques: group(pages.flatMap(p => p.lines)),
+    gems: new Map(),
+    divineInChaos: pages[0].divineInChaos,
+    at: Date.now(),
+  };
+}
+
+async function loadPoe1(league: string): Promise<LeaguePrices> {
   const results = await Promise.all(TYPES.map(t => fetchType(league, t)));
   const gems = results.pop() ?? [];
   const uniques = results.flat();
@@ -94,16 +167,19 @@ async function load(league: string): Promise<LeaguePrices> {
   };
 }
 
-async function pricesFor(league: string): Promise<LeaguePrices> {
-  const hit = cache.get(league);
+async function pricesFor(game: GameId, league: string): Promise<LeaguePrices> {
+  const key = `${game}:${league}`;
+  const hit = cache.get(key);
   if (hit && Date.now() - hit.at < TTL_MS) return hit;
-  let p = inflight.get(league);
+  let p = inflight.get(key);
   if (!p) {
-    p = load(league).finally(() => inflight.delete(league));
-    inflight.set(league, p);
+    p = (game === 'poe2' ? loadPoe2(league) : loadPoe1(league)).finally(() =>
+      inflight.delete(key)
+    );
+    inflight.set(key, p);
   }
   const fresh = await p;
-  cache.set(league, fresh);
+  cache.set(key, fresh);
   return fresh;
 }
 
@@ -174,13 +250,9 @@ export async function priceBuild(
     unpriced: [],
     note: null,
   };
-  if (target.game !== 'poe1') {
-    return { ...empty, note: 'Live prices for PoE 2 builds are coming soon.' };
-  }
-
   let p: LeaguePrices;
   try {
-    p = await pricesFor(league);
+    p = await pricesFor(target.game, league);
   } catch (err) {
     console.error('[buildplan/prices]', err);
     return {

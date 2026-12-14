@@ -23,7 +23,7 @@ const HOW = [
   },
 ];
 
-const FAQ = [
+const faqFor = (game: GameId) => [
   {
     q: 'Which build links work?',
     a: 'pobb.in, pastebin.com and poe.ninja build links, or the raw code from Path of Building’s Import/Export tab. Exilewise reads the build once to compare it and does not store it.',
@@ -38,7 +38,7 @@ const FAQ = [
   },
   {
     q: 'How accurate are the prices?',
-    a: 'Unique and gem prices come from poe.ninja for your selected league and refresh every 15 minutes. Rare items have no fixed price, so the AI estimates those.',
+    a: `${game === 'poe2' ? 'Unique' : 'Unique and gem'} prices come from poe.ninja for your selected league and refresh every 15 minutes. Rare items have no fixed price, so the AI estimates those.`,
   },
 ];
 
@@ -109,7 +109,7 @@ export async function BuildPlannerPage({ game }: { game: GameId }) {
           Questions
         </h2>
         <dl className="space-y-5">
-          {FAQ.map(f => (
+          {faqFor(game).map(f => (
             <div key={f.q} className="panel-inset p-4">
               <dt className="font-medium text-forge-goldbright">{f.q}</dt>
               <dd className="mt-1.5 text-sm leading-relaxed text-forge-muted">

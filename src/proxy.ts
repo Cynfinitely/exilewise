@@ -1,5 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { DEFAULT_GAME, GAMES, isGameEnabled } from '@/lib/games/config';
+import {
+  CRAFT_PLANNER_ENABLED,
+  DEFAULT_GAME,
+  GAMES,
+  isGameEnabled,
+} from '@/lib/games/config';
 
 /**
  * Per-request Content-Security-Policy with a script nonce. Next.js reads the
@@ -40,23 +45,39 @@ export function buildCsp(nonce: string, dev: boolean): string {
 /** Pre-/poe2 URLs of the PoE 2 tools. */
 const LEGACY_POE2 = /^\/(craft|items|materials|plans)(\/|$)/;
 
+/** Crafting Planner page (also its pre-/poe2 URL) and the API behind it. */
+const PLANNER_PAGE = /^(\/poe2)?\/craft(\/|$)/;
+const PLANNER_API = /^\/api\/(craft|import|plans)(\/|$)/;
+
 /** API routes used by both games; each checks the requested game itself. */
 const SHARED_API = /^\/api\/build-plan\/?$/;
 
 /**
  * Hidden-game routing: PoE 2 pages redirect to the default game while PoE 2
  * is disabled in `ENABLED_GAMES`; its JSON API (every /api route except the
- * shared ones) is switched off. Returns null when the request may go through.
+ * shared ones) is switched off. With PoE 2 on, the Crafting Planner and its
+ * API stay closed until `CRAFT_PLANNER_ENABLED`. Returns null when the
+ * request may go through.
  */
 export function gateRequest(
   pathname: string,
-  origin: string
+  origin: string,
+  { poe2, planner } = {
+    poe2: isGameEnabled('poe2'),
+    planner: CRAFT_PLANNER_ENABLED,
+  }
 ): NextResponse | null {
-  const poe2 = isGameEnabled('poe2');
   if (pathname.startsWith('/api/')) {
-    return poe2 || SHARED_API.test(pathname)
+    const open = poe2
+      ? planner || !PLANNER_API.test(pathname)
+      : SHARED_API.test(pathname);
+    return open
       ? null
       : NextResponse.json({ error: 'Not found' }, { status: 404 });
+  }
+  if (poe2 && !planner && PLANNER_PAGE.test(pathname)) {
+    // Temporary: the planner comes back once its odds can be trusted.
+    return NextResponse.redirect(new URL('/poe2/items', origin), 307);
   }
   const legacy = pathname.match(LEGACY_POE2);
   if (legacy) {
