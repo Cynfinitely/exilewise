@@ -1,10 +1,11 @@
+import { noindexMetadata } from '@/lib/seo/metadata';
 import { SavedLibrary } from '@/components/plans/SavedLibrary';
 import { CRAFT_PLANNER_ENABLED } from '@/lib/games/config';
 import { PageHeader } from '@/components/ui/PageHeader';
 
-export const metadata = {
-  title: 'Saved Plans',
-};
+export const metadata = noindexMetadata(
+  CRAFT_PLANNER_ENABLED ? 'Saved Plans' : 'Saved Bases'
+);
 
 export default function PlansPage() {
   return (

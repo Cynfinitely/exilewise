@@ -32,9 +32,10 @@ function PriceText({ p }: { p: number | null }) {
   return <>{formatPrice(p)}</>;
 }
 
-function effectSummary(m: MaterialView): string {
-  if (m.effect.length > 0) return m.effect[0];
-  return m.description ?? '';
+/** Every effect line (one per item class for essences, runes and alloys). */
+function effectText(m: MaterialView): string {
+  if (!m.effect.length) return m.description ?? '';
+  return m.effect.map(line => line.replace(/\s+/g, ' ')).join('\n');
 }
 
 type TierRow = {
@@ -92,7 +93,7 @@ function TierChip({
       </div>
     );
   }
-  const summary = effectSummary(m);
+  const summary = effectText(m);
   return (
     <button
       type="button"
@@ -116,7 +117,7 @@ function TierChip({
         <PriceText p={m.priceExalted} />
       </span>
       {open && summary ? (
-        <span className="mt-1 block border-t border-forge-border/40 pt-1 text-2xs text-forge-muted">
+        <span className="mt-1 block whitespace-pre-line border-t border-forge-border/40 pt-1 text-2xs text-forge-muted">
           {summary}
         </span>
       ) : null}
@@ -280,12 +281,12 @@ function MaterialRows({
           <tr key={m.apiId} className="align-top hover:bg-forge-panel2/30">
             <td className={`${firstCellPad} py-2`}>
               <span className="font-medium text-rarity-currency">{m.name}</span>
-              <span className="mt-0.5 block text-2xs text-forge-muted sm:hidden">
-                {effectSummary(m) || '—'}
+              <span className="mt-0.5 block whitespace-pre-line text-2xs text-forge-muted sm:hidden">
+                {effectText(m) || '—'}
               </span>
             </td>
-            <td className="hidden max-w-md px-3 py-2 text-forge-muted sm:table-cell">
-              {effectSummary(m) || '—'}
+            <td className="hidden max-w-xl whitespace-pre-line px-3 py-2 leading-relaxed text-forge-muted sm:table-cell">
+              {effectText(m) || '—'}
             </td>
             <td className="num whitespace-nowrap px-3 py-2 text-right font-semibold text-forge-muted">
               <PriceText p={m.priceExalted} />

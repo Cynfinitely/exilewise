@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CRAFT_PLANNER_ENABLED } from '@/lib/games/config';
 import { PlanCraftLink } from '@/components/items/PlanCraftLink';
@@ -15,6 +14,11 @@ import { FilterSheet } from '@/components/ui/FilterSheet';
 import { BaseHeader } from '@/components/items/BaseHeader';
 import { ModColumn } from '@/components/items/ModColumn';
 import { FavoriteButton } from '@/components/items/FavoriteButton';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, webAppJsonLd } from '@/lib/seo/jsonld';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { seoPage } from '@/lib/seo/pages';
+import { classLabel } from '@/lib/data/itemClasses';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import {
@@ -26,7 +30,7 @@ import type { EligibleMod } from '@/lib/data/types';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = { title: 'Items & Modifiers' };
+export const metadata = pageMetadata('/poe2/items');
 
 function clampIlvl(raw: string | undefined): number {
   const n = Number.parseInt(raw ?? '82', 10);
@@ -50,6 +54,36 @@ function buildFilterParams(
   if (tag) p.set('tag', tag);
   p.set('ilvl', String(itemLevel));
   return p;
+}
+
+/** Server-rendered links into every item class. */
+function ClassIndex({
+  categories,
+}: {
+  categories: { category: string; classes: string[] }[];
+}) {
+  const classes = categories
+    .flatMap(c => c.classes)
+    .sort((a, b) => classLabel(a).localeCompare(classLabel(b)));
+  return (
+    <section aria-labelledby="class-index" className="panel p-4">
+      <h2 id="class-index" className="section-title">
+        Browse by item class
+      </h2>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {classes.map(c => (
+          <li key={c}>
+            <Link
+              href={`/poe2/items?class=${encodeURIComponent(c)}`}
+              className="btn btn-sm tap"
+            >
+              {classLabel(c)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 export default async function ItemsPage(props: {
@@ -131,8 +165,21 @@ export default async function ItemsPage(props: {
 
   return (
     <div className="space-y-6">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: 'Path of Exile 2', path: '/poe2' },
+            { name: 'Items & Modifiers', path: '/poe2/items' },
+          ]),
+          webAppJsonLd({
+            name: 'PoE 2 Items & Modifiers',
+            path: '/poe2/items',
+            description: seoPage('/poe2/items').description,
+          }),
+        ]}
+      />
       <PageHeader
-        title="Items & Modifiers"
+        title="PoE 2 items & modifiers"
         description="Search any base item to see every prefix and suffix that can roll on it, grouped by mod group with every tier, its values and the item level it needs."
       />
 
@@ -181,11 +228,14 @@ export default async function ItemsPage(props: {
               or removed — pick one from the list instead.
             </EmptyState>
           ) : !pool ? (
-            <EmptyState title="No base selected">
-              {filterActive
-                ? 'Select a base item from the list to view its modifier pool.'
-                : 'Choose an item class or search for a base name, then pick a base to view its modifier pool.'}
-            </EmptyState>
+            <>
+              <EmptyState title="No base selected">
+                {filterActive
+                  ? 'Select a base item from the list to view its modifier pool.'
+                  : 'Choose an item class or search for a base name, then pick a base to view its modifier pool.'}
+              </EmptyState>
+              {filterActive ? null : <ClassIndex categories={categories} />}
+            </>
           ) : (
             <>
               <BaseHeader

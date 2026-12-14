@@ -1,0 +1,767 @@
+{
+  "gameVersion": "1.0.0.2.8",
+  "materials": [
+    {
+      "id": "ConquerorsReforgeWeaponLow",
+      "name": "Crimson Iron",
+      "effect": "Applies a Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+    },
+    {
+      "id": "ConquerorsReforgeWeapon",
+      "name": "Sanguine Iron",
+      "effect": "Applies a Greater Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+    },
+    {
+      "id": "ConquerorsReforgeWeaponHigh",
+      "name": "Sovereign Iron",
+      "effect": "Applies a Perfect Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+    },
+    {
+      "id": "ConquerorsReforgeWeaponModTier",
+      "name": "Crimson Copper",
+      "effect": "Apply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver, allowing you to upgrade the tier of the modifier at the Reforging Bench"
+    },
+    {
+      "id": "ConquerorsReforgeArmourLow",
+      "name": "Scarlet Hide",
+      "effect": "Applies a Forgemark in place of a modifier of your choice on an Armour or Belt"
+    },
+    {
+      "id": "ConquerorsReforgeArmour",
+      "name": "Incurable Hide",
+      "effect": "Applies a Greater Forgemark in place of a modifier of your choice on an Armour or Belt"
+    },
+    {
+      "id": "ConquerorsReforgeArmourHigh",
+      "name": "Undying Hide",
+      "effect": "Applies a Perfect Forgemark in place of a modifier of your choice on an Armour or Belt"
+    },
+    {
+      "id": "ConquerorsReforgeArmourModTier",
+      "name": "Crimson Leather",
+      "effect": "Apply an Upgrading Forgemark to a modifier of your choice on an Armour or Belt, allowing you to upgrade the tier of the modifier at the Reforging Bench"
+    },
+    {
+      "id": "ConquerorsReforgeJewelleryLow",
+      "name": "Vermilion Gold",
+      "effect": "Applies a Forgemark in place of a modifier of your choice on an Amulet or Ring"
+    },
+    {
+      "id": "ConquerorsReforgeJewellery",
+      "name": "Auric Gold",
+      "effect": "Applies a Greater Forgemark in place of a modifier of your choice on an Amulet or Ring"
+    },
+    {
+      "id": "ConquerorsReforgeJewelleryHigh",
+      "name": "Eternal Gold",
+      "effect": "Applies a Perfect Forgemark in place of a modifier of your choice on an Amulet or Ring"
+    },
+    {
+      "id": "ConquerorsReforgeJewelleryModTier",
+      "name": "Crimson Silver",
+      "effect": "Apply an Upgrading Forgemark to a modifier of your choice on an Amulet or Ring, allowing you to upgrade the tier of the modifier at the Reforging Bench"
+    },
+    {
+      "id": "ConquerorsReforgeJewel",
+      "name": "Raw Bloodstone",
+      "effect": "Applies a Forgemark in place of a modifier of your choice on a Jewel"
+    },
+    {
+      "id": "ConquerorsReforgeKarui",
+      "name": "Bloodvial of Komaki",
+      "effect": "Applies a Bloodmark in place of a suffix modifier of your choice on a Weapon"
+    },
+    {
+      "id": "ConquerorsReforgeEzomyte",
+      "name": "Bloodvial of Eldra",
+      "effect": "Applies a Bloodmark in place of a suffix modifier of your choice on an Armour Item"
+    },
+    {
+      "id": "ConquerorsReforgeMaraketh",
+      "name": "Bloodvial of Rithva",
+      "effect": "Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Ring"
+    },
+    {
+      "id": "ConquerorsReforgeVampireJewellery",
+      "name": "Bloodvial of Sevira",
+      "effect": "Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Belt"
+    },
+    {
+      "id": "ConquerorsReforgeVampireJewel",
+      "name": "Bloodstone of Sevira",
+      "effect": ""
+    }
+  ],
+  "bloodvialMods": [
+    {
+      "text": "(25-40)% Surpassing chance to extract an additional Impale",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Trap"
+      ]
+    },
+    {
+      "text": "+1 to Level of all Wind Skill Gems",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Ring"
+      ]
+    },
+    {
+      "text": "Enemies in your Storms have -(25-15)% to all Elemental Resistances",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Ring"
+      ]
+    },
+    {
+      "text": "(10-12)% increased Skill Speed while in Storm Skills you use yourself",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Ring"
+      ]
+    },
+    {
+      "text": "Break (10-25)% of Armour on Heavy Stunning an Enemy",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Ring"
+      ]
+    },
+    {
+      "text": "(5-10)% increased Reservation Efficiency of Skills",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Ring"
+      ]
+    },
+    {
+      "text": "Grants Skill: Unleash",
+      "level": 65,
+      "bloodlines": [
+        "maraketh",
+        "vampire"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "Grants Skill: Impurity",
+      "level": 65,
+      "bloodlines": [
+        "maraketh",
+        "vampire"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "Grants Skill: Spellslinger",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "Grants Skill: Sigil of Power",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "Skills which can be boosted by Elemental Ground Surfaces can also be Boosted by Blood Ground",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "Opening Blows Leech 1% of Physical Attack Damage as Life",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "Warcries inflict Blind",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "Gain 1 Darkness on Hit with Chaos Skills",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "+(2-3) to Level of all Warcry Skill Gems",
+      "level": 65,
+      "bloodlines": [
+        "maraketh"
+      ],
+      "items": [
+        "Amulet"
+      ]
+    },
+    {
+      "text": "Shrine Buffs you gain become Vampiric Shrine Buffs",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Helmet"
+      ]
+    },
+    {
+      "text": "Curse Skills have (-30-50)% increased Skill Effect Duration",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Helmet"
+      ]
+    },
+    {
+      "text": "Skills generate (3-5) Glory when you Warcry",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Helmet"
+      ]
+    },
+    {
+      "text": "Trigger Engulf In Darkness on Hit with Chaos Skills",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Dagger"
+      ]
+    },
+    {
+      "text": "Ambushing Hits inflict Corrupted Blood equal to (30-50)% of Damage",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Dagger"
+      ]
+    },
+    {
+      "text": "Your Sand Disks are Vampiric; Trigger Blood Pool when your Sand Disks expire",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Sword"
+      ]
+    },
+    {
+      "text": "Inflicts Corrupted Blood equal to (25-35)% of Physical Hit Damage",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Spear"
+      ]
+    },
+    {
+      "text": "Physical Spell Hits inflict Bleeding",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Wand",
+        "Staff"
+      ]
+    },
+    {
+      "text": "Lunar Blessing remains active in Bear and Wyvern Forms",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Talisman"
+      ]
+    },
+    {
+      "text": "Walking Calamity remains active in Werewolf and Wyvern Forms",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Talisman"
+      ]
+    },
+    {
+      "text": "Strikes deal Splash Damage",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Mace",
+        "Talisman",
+        "Sword",
+        "Spear",
+        "Quarterstaff"
+      ]
+    },
+    {
+      "text": "Impales (1-2) times on Hit with Slam Skills",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Mace"
+      ]
+    },
+    {
+      "text": "(15-25)% chance to double Projectiles of Merging Skills",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Crossbow"
+      ]
+    },
+    {
+      "text": "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Crossbow"
+      ]
+    },
+    {
+      "text": "Always Poison on Hit with Attacks",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Bow"
+      ]
+    },
+    {
+      "text": "(20-30)% chance to gain Nature's Archon when your Plants Overgrow",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Bow"
+      ]
+    },
+    {
+      "text": "Repeatable Attacks have (15-25)% chance to Repeat an additional time",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Bow"
+      ]
+    },
+    {
+      "text": "Freeze you inflict can be Consumed +1 times before being removed",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Quarterstaff",
+        "Trap"
+      ]
+    },
+    {
+      "text": "(10-20)% chance to Daze on Hit",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Quarterstaff"
+      ]
+    },
+    {
+      "text": "Grants Skill: Withering Presence",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Body Armour"
+      ]
+    },
+    {
+      "text": "Grants Skill: Heart of Ice",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Body Armour"
+      ]
+    },
+    {
+      "text": "Corrupted Blood cannot be inflicted on you",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Body Armour"
+      ]
+    },
+    {
+      "text": "100% reduced Armour Break taken",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Armour pieces with Armour"
+      ]
+    },
+    {
+      "text": "(10-15)% of Evasion Rating also grants Elemental Damage reduction",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Armour pieces with Evasion"
+      ]
+    },
+    {
+      "text": "(15-20)% of Elemental Damage taken Recouped as Life",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Armour pieces with Energy Shield"
+      ]
+    },
+    {
+      "text": "Gain (5-10)% of maximum Life as Extra maximum Energy Shield",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Body Armour"
+      ]
+    },
+    {
+      "text": "Pinned you inflict on Rare or Unique targets can be Consumed +1 time before being removed",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Gloves"
+      ]
+    },
+    {
+      "text": "Critical Strikes have Culling Strike",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Gloves"
+      ]
+    },
+    {
+      "text": "Inflict Haunted for 6 seconds on Blinding an enemy",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Gloves"
+      ]
+    },
+    {
+      "text": "(40-50)% increased Blind Effect",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Gloves"
+      ]
+    },
+    {
+      "text": "Grants Skill: Decompose",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Boots"
+      ]
+    },
+    {
+      "text": "Immune to Chill",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Boots"
+      ]
+    },
+    {
+      "text": "Cannot be Frozen",
+      "level": 65,
+      "bloodlines": [
+        "ezomyte"
+      ],
+      "items": [
+        "Boots"
+      ]
+    },
+    {
+      "text": "(20-30)% increased Effect of Puppet Master",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Sceptre"
+      ]
+    },
+    {
+      "text": "Grants Skill: Purity of Fire",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Belt"
+      ]
+    },
+    {
+      "text": "Grants Skill: Purity of Ice",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Belt"
+      ]
+    },
+    {
+      "text": "Grants Skill: Purity of Lightning",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Belt"
+      ]
+    },
+    {
+      "text": "(15-20)% increased bonuses gained from left Equipped Ring",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Belt"
+      ]
+    },
+    {
+      "text": "(15-20)% increased bonuses gained from right Equipped Ring",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Belt"
+      ]
+    },
+    {
+      "text": "Trigger Blood Nova when you use a Life Flask",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Belt"
+      ]
+    },
+    {
+      "text": "+1 Charm Slot",
+      "level": 65,
+      "bloodlines": [
+        "vampire"
+      ],
+      "items": [
+        "Belt"
+      ]
+    },
+    {
+      "text": "Trigger Toxic Pustule when you Poison an enemy",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Dagger",
+        "Bow"
+      ]
+    },
+    {
+      "text": "Trigger Flesh Chunks on kill",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Sword",
+        "Talisman"
+      ]
+    },
+    {
+      "text": "Trigger Impaling Blade when you Heavy Stun an enemy",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Dagger",
+        "Sword"
+      ]
+    },
+    {
+      "text": "Trigger Ice Fragments when you Hit a Frozen enemy",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Spear",
+        "Crossbow",
+        "Quarterstaff"
+      ]
+    },
+    {
+      "text": "Trigger Elemental Discharge when you Consume Ignite",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Wand",
+        "Staff"
+      ]
+    },
+    {
+      "text": "Trigger Accelerated Growth when you Drench an enemy",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Staff",
+        "Wand"
+      ]
+    },
+    {
+      "text": "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Quarterstaff",
+        "Spear",
+        "Talisman"
+      ]
+    },
+    {
+      "text": "Spend an Endurance Charge if able when you Slam to Trigger Crater",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Mace",
+        "Talisman"
+      ]
+    },
+    {
+      "text": "Trigger Skittering Stone on Slam",
+      "level": 65,
+      "bloodlines": [
+        "karui"
+      ],
+      "items": [
+        "Mace",
+        "Talisman",
+        "Quarterstaff"
+      ]
+    }
+  ]
+}

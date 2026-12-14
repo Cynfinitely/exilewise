@@ -14,11 +14,11 @@ export function isGameId(v: unknown): v is GameId {
 }
 
 /**
- * Games visitors can reach. PoE 2 is hidden while it is reworked: its pages
- * redirect to PoE 1 and its API answers 404 (see src/proxy.ts). Add 'poe2'
- * back here to bring it back.
+ * Games visitors can reach; the first one is the default. Removing 'poe2'
+ * hides it: its pages redirect to PoE 1 and its API answers 404 (see
+ * src/proxy.ts).
  */
-export const ENABLED_GAMES: readonly GameId[] = ['poe1'];
+export const ENABLED_GAMES: readonly GameId[] = ['poe1', 'poe2'];
 
 export function isGameEnabled(game: GameId): boolean {
   return ENABLED_GAMES.includes(game);
@@ -134,12 +134,14 @@ export const GAMES: Record<GameId, GameMeta> = {
     name: 'Path of Exile 2',
     short: 'PoE 2',
     tagline:
-      'Every mod on every base, live material prices and a build planner.',
+      'Every mod on every base, live material prices, reforging and a build planner.',
     logo: { src: '/games/poe2-logo.png', width: 766, height: 680 },
     home: '/poe2',
     nav: [
       {
         label: 'Browse',
+        menu: true,
+        icon: 'items',
         links: [
           {
             href: '/poe2/items',
@@ -152,6 +154,13 @@ export const GAMES: Record<GameId, GameMeta> = {
             label: 'Materials',
             description: 'Currencies, essences, omens, prices',
             icon: 'materials',
+          },
+          {
+            href: '/poe2/reforging',
+            label: 'Reforging',
+            description: 'Forgemark materials and every Bloodvial modifier',
+            icon: 'guides',
+            leagueMatch: /conquerors/i,
           },
         ],
       },

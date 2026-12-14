@@ -36,15 +36,16 @@ import { PageSkeleton } from '@/components/PageSkeleton';
 import { Alert } from '@/components/ui/Alert';
 import { AffixMark } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { noindexMetadata } from '@/lib/seo/metadata';
 import { PageHeader } from '@/components/ui/PageHeader';
 
 const poe2League = () => getSelectedLeague('poe2');
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
-  title: 'Crafting Planner',
-};
+// Held back (CRAFT_PLANNER_ENABLED); register it in src/lib/seo/pages.ts when
+// it opens.
+export const metadata = noindexMetadata('Crafting Planner');
 
 type Mode = 'base' | 'recommend' | 'paste' | 'mass' | 'finish';
 
