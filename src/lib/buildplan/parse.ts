@@ -258,8 +258,9 @@ function readItems(
 
   for (const s of blocks(slotSource, 'Slot')) {
     const name = s.open.name ?? '';
-    // Weapon swap gear is not part of the build's power.
-    if (!name || /Swap/i.test(name)) continue;
+    // Gear of the other weapon sets is not part of the build's power:
+    // "Weapon 1 Swap", and "Weapon 1 Set 3" in PoB2 since PoE 2 1.0.
+    if (!name || /Swap|Set \d/i.test(name)) continue;
     add(name, s.open.itemId);
   }
   for (const id of jewelSockets) add('Jewel', id);

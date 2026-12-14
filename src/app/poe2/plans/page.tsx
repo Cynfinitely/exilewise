@@ -1,4 +1,5 @@
 import { SavedLibrary } from '@/components/plans/SavedLibrary';
+import { CRAFT_PLANNER_ENABLED } from '@/lib/games/config';
 import { PageHeader } from '@/components/ui/PageHeader';
 
 export const metadata = {
@@ -9,8 +10,14 @@ export default function PlansPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Saved Plans & Favorites"
-        description="Your crafting plans and favorite bases, saved in this browser."
+        title={
+          CRAFT_PLANNER_ENABLED ? 'Saved Plans & Favorites' : 'Saved Bases'
+        }
+        description={
+          CRAFT_PLANNER_ENABLED
+            ? 'Your crafting plans and favorite bases, saved in this browser.'
+            : 'The base items you starred, saved in this browser.'
+        }
       />
       <SavedLibrary />
     </div>

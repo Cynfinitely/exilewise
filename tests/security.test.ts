@@ -6,7 +6,6 @@ import { RateLimiter } from '../src/lib/security/rateLimit';
 import { guardJsonPost } from '../src/lib/security/api';
 import { decodePobCode } from '../src/lib/import/pobParse';
 import { buildCsp, gateRequest } from '../src/proxy';
-import { isGameEnabled } from '../src/lib/games/config';
 
 test('RateLimiter allows `limit` hits per window, then reports the wait', () => {
   const rl = new RateLimiter(2, 60_000);
@@ -89,15 +88,38 @@ test('production CSP is nonce-based with no unsafe script sources', () => {
   assert.match(csp, /object-src 'none'/);
 });
 
+const origin = 'https://exilewise.com';
+const gate = (path: string, flags: { poe2: boolean; planner: boolean }) => {
+  const r = gateRequest(path, origin, flags);
+  return r && [r.status, r.headers.get('location')?.replace(origin, '')];
+};
+
 test('hidden PoE 2: pages redirect to PoE 1 and the API is off', () => {
-  if (isGameEnabled('poe2')) return; // gate only applies while hidden
-  const origin = 'https://exilewise.com';
-  const loc = (p: string) => gateRequest(p, origin)?.headers.get('location');
-  assert.equal(gateRequest('/poe2/craft', origin)?.status, 307);
-  assert.equal(loc('/poe2'), `${origin}/poe1`);
-  assert.equal(loc('/craft'), `${origin}/poe1`);
-  assert.equal(gateRequest('/api/import', origin)?.status, 404);
-  assert.equal(gateRequest('/api/build-plan', origin), null); // shared by both games
-  assert.equal(gateRequest('/poe1/viscera', origin), null);
-  assert.equal(gateRequest('/poe2-notes', origin), null); // prefix only
+  const off = { poe2: false, planner: false };
+  assert.deepEqual(gate('/poe2/craft', off), [307, '/poe1']);
+  assert.deepEqual(gate('/poe2', off), [307, '/poe1']);
+  assert.deepEqual(gate('/craft', off), [307, '/poe1']);
+  assert.deepEqual(gate('/api/import', off), [404, undefined]);
+  assert.equal(gate('/api/build-plan', off), null); // shared by both games
+  assert.equal(gate('/poe1/viscera', off), null);
+  assert.equal(gate('/poe2-notes', off), null); // prefix only
+});
+
+test('PoE 2 on, planner held back: only the planner and its API are closed', () => {
+  const flags = { poe2: true, planner: false };
+  assert.deepEqual(gate('/poe2/craft', flags), [307, '/poe2/items']);
+  assert.deepEqual(gate('/craft', flags), [307, '/poe2/items']);
+  for (const api of ['craft/finish', 'import', 'plans/reprice'])
+    assert.deepEqual(gate(`/api/${api}`, flags), [404, undefined], api);
+  assert.equal(gate('/api/build-plan', flags), null);
+  for (const p of ['', '/items', '/materials', '/plans', '/build-planner'])
+    assert.equal(gate(`/poe2${p}`, flags), null, p);
+  assert.deepEqual(gate('/items', flags), [308, '/poe2/items']);
+});
+
+test('PoE 2 and planner on: everything is open', () => {
+  const on = { poe2: true, planner: true };
+  assert.equal(gate('/poe2/craft', on), null);
+  assert.equal(gate('/api/import', on), null);
+  assert.deepEqual(gate('/craft', on), [308, '/poe2/craft']);
 });

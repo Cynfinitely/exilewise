@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { NavIcon, type NavIconName } from '@/components/ui/NavIcons';
-import type { GameId } from '@/lib/games/config';
+import { CRAFT_PLANNER_ENABLED, type GameId } from '@/lib/games/config';
 
 // Full class names so Tailwind picks them up.
 const ACCENTS = {
@@ -26,12 +26,20 @@ export type GameTools = {
   tools: Tool[];
 };
 
+const CRAFT_PLANNER: Tool = {
+  href: '/poe2/craft',
+  title: 'Crafting Planner',
+  icon: 'craft',
+  accent: 'peach',
+  desc: 'Pick a base and the modifiers you want. The crafting brain simulates every technique it knows and ranks them by expected cost to finish the item.',
+};
+
 /** Every tool on the site, grouped by game. Add a tool by adding an entry. */
 export const GAME_TOOLS: GameTools[] = [
   {
     id: 'poe2',
     title: 'Path of Exile 2',
-    blurb: 'Crafting tools built on the current game data and live prices.',
+    blurb: 'Tools built on the 1.0 game data and live prices.',
     tools: [
       {
         href: '/poe2/build-planner',
@@ -39,13 +47,6 @@ export const GAME_TOOLS: GameTools[] = [
         icon: 'build',
         accent: 'lavender',
         desc: 'Paste your current and goal Path of Building, see the gap and get an AI prompt for a step-by-step upgrade plan.',
-      },
-      {
-        href: '/poe2/craft',
-        title: 'Crafting Planner',
-        icon: 'craft',
-        accent: 'peach',
-        desc: 'Pick a base and the modifiers you want. The crafting brain simulates every technique it knows and ranks them by expected cost to finish the item.',
       },
       {
         href: '/poe2/items',
@@ -63,11 +64,14 @@ export const GAME_TOOLS: GameTools[] = [
       },
       {
         href: '/poe2/plans',
-        title: 'Saved Plans',
+        title: CRAFT_PLANNER_ENABLED ? 'Saved Plans' : 'Saved Bases',
         icon: 'plans',
         accent: 'sky',
-        desc: "Reopen crafting plans saved in this browser and see how their cost moved with today's prices.",
+        desc: CRAFT_PLANNER_ENABLED
+          ? "Reopen crafting plans saved in this browser and see how their cost moved with today's prices."
+          : 'The base items you starred on the Items page, kept in this browser.',
       },
+      ...(CRAFT_PLANNER_ENABLED ? [CRAFT_PLANNER] : []),
     ],
   },
   {

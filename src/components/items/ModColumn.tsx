@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { EligibleMod } from '@/lib/data/types';
 import { groupByModGroup, modLabel, statRange } from '@/lib/data/format';
 import { notableTags, tagStyle } from '@/lib/data/tags';
+import { CRAFT_PLANNER_ENABLED } from '@/lib/games/config';
 import { AffixMark, Badge } from '@/components/ui/Badge';
 
 function TagChip({ tag }: { tag: string }) {
@@ -95,7 +96,7 @@ export function ModColumn({
                     <span className="num rounded-sm bg-forge-panel2 px-1.5 py-0.5 text-xs text-forge-goldbright">
                       {g.mods.length} tier{g.mods.length === 1 ? '' : 's'}
                     </span>
-                    {baseId ? (
+                    {CRAFT_PLANNER_ENABLED && baseId ? (
                       <Link
                         href={craftHref(g.group)}
                         className="btn btn-sm tap"
