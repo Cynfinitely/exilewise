@@ -1,3 +1,4 @@
+import { classLabel } from '@/lib/data/itemClasses';
 import type { BaseDetail } from '@/lib/data/types';
 import { cleanModText } from '@/lib/data/format';
 
@@ -23,7 +24,7 @@ export function BaseHeader({
             {base.name}
           </h2>
           <p className="text-sm text-forge-muted">
-            {base.itemClass}
+            {classLabel(base.itemClass)}
             {itemLevel ? (
               <span className="num ml-2">· item level {itemLevel}</span>
             ) : null}

@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import { Popover } from '@/components/ui/Popover';
+import { classLabel } from '@/lib/data/itemClasses';
 
 export interface ClassCategory {
   category: string;
@@ -53,7 +54,7 @@ export function ClassCombobox({
     if (!needle) return flat;
     return flat.filter(
       row =>
-        row.className.toLowerCase().includes(needle) ||
+        classLabel(row.className).toLowerCase().includes(needle) ||
         row.category.toLowerCase().includes(needle)
     );
   }, [flat, query]);
@@ -141,8 +142,8 @@ export function ClassCombobox({
             open && filtered[highlight] ? `${listId}-${highlight}` : undefined
           }
           className="input pr-11"
-          placeholder={value || placeholder}
-          value={open ? query : value}
+          placeholder={classLabel(value) || placeholder}
+          value={open ? query : classLabel(value)}
           onChange={e => {
             setQuery(e.target.value);
             if (!open) setOpen(true);
@@ -187,7 +188,7 @@ export function ClassCombobox({
                   id={`${listId}-g-${category}`}
                   className="px-3 py-1 text-2xs font-semibold uppercase tracking-wide text-forge-muted"
                 >
-                  {category}
+                  {classLabel(category)}
                 </div>
                 {classes.map(c => {
                   flatIndex += 1;
@@ -210,7 +211,7 @@ export function ClassCombobox({
                       onMouseDown={e => e.preventDefault()}
                       onClick={() => select(c)}
                     >
-                      {c}
+                      {classLabel(c)}
                       {selected ? <span aria-hidden>✓</span> : null}
                     </div>
                   );

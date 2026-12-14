@@ -1,5 +1,6 @@
 'use client';
 
+import { classLabel } from '@/lib/data/itemClasses';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -98,7 +99,7 @@ export function SavedLibrary() {
                   </span>
                   {f.itemClass ? (
                     <span className="shrink-0 text-xs text-forge-muted">
-                      {f.itemClass}
+                      {classLabel(f.itemClass)}
                     </span>
                   ) : null}
                 </Link>

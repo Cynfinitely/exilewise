@@ -1,3 +1,5 @@
+import { ARMOUR_PIECE_CLASSES, SHIELD_CLASSES } from "@/lib/data/itemClasses";
+
 /**
  * 0.5 "Runes of Aldur" league-system advisories — deterministic crafting
  * alternatives the orb-based planner can't price directly because they run
@@ -64,12 +66,8 @@ export function liquidEmotionAdvice(itemClass: string): string | null {
 }
 
 const ARMOUR_CLASSES = new Set([
-  "Body Armour",
-  "Helmet",
-  "Gloves",
-  "Boots",
-  "Shield",
-  "Buckler",
+  ...ARMOUR_PIECE_CLASSES,
+  ...SHIELD_CLASSES,
   "Focus",
 ]);
 

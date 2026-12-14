@@ -1,10 +1,12 @@
 {
   "source": "https://repoe-fork.github.io/poe2",
+  "gameVersion": "1.0.0.2.8",
   "files": [
     "base_items.json",
     "mods.json",
     "tags.json",
-    "item_classes.json"
+    "item_classes.json",
+    "augments.json"
   ],
-  "fetchedAt": "2026-09-24T16:47:54.148Z"
+  "fetchedAt": "2026-12-14T12:26:49.315Z"
 }

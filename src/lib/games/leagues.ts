@@ -32,8 +32,8 @@ export const FALLBACK_LEAGUES: Record<GameId, LeagueOption[]> = {
     option('Hardcore', 'Hardcore', false),
   ],
   poe2: [
-    option('Forbidden Rites', 'Forbidden Rites', true),
-    option('HC Forbidden Rites', 'HC Forbidden Rites', true),
+    option('Conquerors of Wraeclast', 'Conquerors of Wraeclast', true),
+    option('HC Conquerors of Wraeclast', 'HC Conquerors of Wraeclast', true),
     option('Standard', 'Standard', false),
     option('Hardcore', 'Hardcore', false),
   ],

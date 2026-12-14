@@ -12,6 +12,7 @@ Built with Next.js (App Router) + TypeScript + Tailwind, with a local SQLite dat
 ## Data sources
 
 - **Item bases & modifiers**: the community [repoe-fork](https://github.com/repoe-fork/repoe) PoE2 JSON export.
+- **Runes, soul cores, idols**: the same export (`augments.json`). **Essences**: [PoE2DB](https://poe2db.tw/us/Essence). Both replace poe2scout's effect text, which lags behind patches.
 - **Prices**: [poe2scout](https://poe2scout.com/) currency prices — the only live fetch, cached for an hour (stale prices are served while a refresh runs). Set `POE2_LEAGUE` to pin a league.
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Crafting odds are simulated estimates.

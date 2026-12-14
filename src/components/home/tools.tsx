@@ -52,7 +52,7 @@ export const GAME_TOOLS: GameTools[] = [
         title: 'Items & Modifiers',
         icon: 'items',
         accent: 'lavender',
-        desc: 'Search any base item and see every prefix and suffix that can roll on it, with tiers, value ranges, item-level requirements and spawn weights.',
+        desc: 'Search any base item and see every prefix and suffix that can roll on it, with every tier, its values and the item level it needs.',
       },
       {
         href: '/poe2/materials',

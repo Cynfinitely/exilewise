@@ -132,7 +132,7 @@ export default async function ItemsPage(props: {
     <div className="space-y-6">
       <PageHeader
         title="Items & Modifiers"
-        description="Search any base item to see every prefix and suffix that can roll on it, grouped by mod group with tiers and spawn-weight odds."
+        description="Search any base item to see every prefix and suffix that can roll on it, grouped by mod group with every tier, its values and the item level it needs."
       />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(280px,360px)_1fr] xl:grid-cols-[minmax(320px,400px)_1fr_1fr]">
@@ -202,6 +202,10 @@ export default async function ItemsPage(props: {
                   <PlanCraftLink href={planHref} />
                 </div>
               </BaseHeader>
+              <p className="text-xs text-forge-muted">
+                No roll chances here: the game files only say which modifiers
+                can roll, not how often.
+              </p>
               <div className="grid gap-4 md:grid-cols-2">
                 <ModColumn
                   title="Prefixes"
@@ -212,7 +216,6 @@ export default async function ItemsPage(props: {
                     q: searchParams.q,
                     itemClass: searchParams.class,
                   }}
-                  totalWeight={pool.prefixTotalWeight}
                   guaranteedGroups={guaranteed}
                   baseId={pool.base.id}
                   itemLevel={pool.itemLevel}
@@ -226,7 +229,6 @@ export default async function ItemsPage(props: {
                     q: searchParams.q,
                     itemClass: searchParams.class,
                   }}
-                  totalWeight={pool.suffixTotalWeight}
                   guaranteedGroups={guaranteed}
                   baseId={pool.base.id}
                   itemLevel={pool.itemLevel}

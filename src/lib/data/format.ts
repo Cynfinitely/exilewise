@@ -65,15 +65,6 @@ export function tierValue(mod: EligibleMod): string {
   return mod.name || mod.id;
 }
 
-/** Formats a weight as a percentage of a total pool weight. */
-export function weightPct(weight: number, total: number): string {
-  if (!total) return "0%";
-  const pct = (weight / total) * 100;
-  if (pct < 0.1) return "<0.1%";
-  if (pct < 1) return `${pct.toFixed(2)}%`;
-  return `${pct.toFixed(1)}%`;
-}
-
 /**
  * Groups eligible mods by their primary mod group (only one mod per group can
  * roll), with the highest-tier (highest required level) first within a group.

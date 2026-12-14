@@ -65,6 +65,22 @@ export const itemClassSchema = z
   })
   .passthrough();
 
+/** Runes, soul cores and idols: what they grant per item type. */
+export const augmentSchema = z
+  .object({
+    categories: z.record(
+      z.string(),
+      z
+        .object({
+          stat_text: z.array(z.string()).optional(),
+          target: z.union([z.string(), z.array(z.string())]).optional(),
+        })
+        .passthrough()
+    ),
+  })
+  .passthrough();
+
+export const augmentsFile = z.record(z.string(), augmentSchema);
 export const baseItemsFile = z.record(z.string(), baseItemSchema);
 export const modsFile = z.record(z.string(), modSchema);
 export const itemClassesFile = z.record(z.string(), itemClassSchema);

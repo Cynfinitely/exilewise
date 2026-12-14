@@ -1,3 +1,4 @@
+import { classLabel } from '@/lib/data/itemClasses';
 import Link from 'next/link';
 
 export function SelectedBaseCard({
@@ -22,7 +23,7 @@ export function SelectedBaseCard({
             {name}
           </p>
           <p className="text-sm text-forge-muted">
-            {itemClass}
+            {classLabel(itemClass)}
             {itemLevel != null ? (
               <span className="num ml-1">· iLvl {itemLevel}</span>
             ) : null}

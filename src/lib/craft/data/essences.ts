@@ -1,4 +1,9 @@
 import "server-only";
+import {
+  ARMOUR_PIECE_CLASSES,
+  SHIELD_CLASSES,
+  classLabel,
+} from "@/lib/data/itemClasses";
 import { cleanModText, normalizeStat } from "@/lib/data/format";
 import { getEssences, type Material, type MaterialTier } from "@/lib/materials/source";
 import type { EligibleMod } from "@/lib/data/types";
@@ -33,7 +38,6 @@ export interface EssenceGuarantee {
 
 /* ----------------------------- class label matching ----------------------------- */
 
-const ARMOUR_PIECES = new Set(["Body Armour", "Helmet", "Gloves", "Boots"]);
 const ONE_HAND_MELEE = new Set([
   "One Hand Mace",
   "One Hand Sword",
@@ -48,8 +52,9 @@ const TWO_HAND_MELEE = new Set([
   "Two Hand Sword",
   "Two Hand Axe",
   "Warstaff",
+  "Talisman",
 ]);
-const RANGED = new Set(["Bow", "Crossbow"]);
+const RANGED = new Set(["Bow", "Crossbow", "TrapTool"]);
 const CASTER_WEAPON = new Set(["Wand", "Sceptre", "Staff"]);
 
 function tokenMatchesClass(token: string, itemClass: string): boolean {
@@ -59,7 +64,7 @@ function tokenMatchesClass(token: string, itemClass: string): boolean {
     case "equipment":
       return true;
     case "armour":
-      return ARMOUR_PIECES.has(itemClass) || itemClass === "Shield" || itemClass === "Buckler";
+      return ARMOUR_PIECE_CLASSES.has(itemClass) || SHIELD_CLASSES.has(itemClass);
     case "jewellery":
       return itemClass === "Ring" || itemClass === "Amulet";
     case "martial weapon":
@@ -78,16 +83,20 @@ function tokenMatchesClass(token: string, itemClass: string): boolean {
         RANGED.has(itemClass) ||
         CASTER_WEAPON.has(itemClass)
       );
+    case "ranged weapon":
+      return RANGED.has(itemClass);
     case "melee weapon":
       return ONE_HAND_MELEE.has(itemClass) || TWO_HAND_MELEE.has(itemClass);
     case "one handed melee weapon":
       return ONE_HAND_MELEE.has(itemClass);
     case "two handed melee weapon":
       return TWO_HAND_MELEE.has(itemClass);
+    case "mace":
+      return itemClass === "One Hand Mace" || itemClass === "Two Hand Mace";
     case "shield":
-      return itemClass === "Shield" || itemClass === "Buckler";
+      return SHIELD_CLASSES.has(itemClass);
     default:
-      return t === ic;
+      return t === ic || t === classLabel(itemClass).toLowerCase();
   }
 }
 
@@ -111,8 +120,8 @@ function parseEssenceLines(essence: Material, itemClass: string): EssenceLine[] 
   for (const raw of essence.effect) {
     const idx = raw.indexOf(":");
     // Header lines ("Upgrades a Magic item...", "Removes a random modifier...")
-    // have no class-prefixed colon within the first ~40 chars.
-    if (idx <= 0 || idx > 40) continue;
+    // have no class-prefixed colon within the first ~60 chars.
+    if (idx <= 0 || idx > 60) continue;
     const label = raw.slice(0, idx);
     if (!labelAppliesToClass(label, itemClass)) continue;
     const stat = raw.slice(idx + 1);
